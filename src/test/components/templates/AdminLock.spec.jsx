@@ -28,7 +28,13 @@ const montarAdminLock = () => {
 describe('AdminLock Component', () => {
   beforeEach(() => {
     cerrarSesion();
+    localStorage.removeItem('token');
   });
+
+  const iniciarConToken = (usuario) => {
+    iniciarSesion(usuario);
+    localStorage.setItem('token', 'token-demo');
+  };
 
   it('redirige a /login cuando no hay sesión iniciada', () => {
     const router = montarAdminLock();
@@ -38,7 +44,7 @@ describe('AdminLock Component', () => {
   });
 
   it('redirige a / cuando la sesión no tiene rol admin', () => {
-    iniciarSesion({ nombre: 'Cliente Demo', email: 'cliente@duoc.cl', rol: 'cliente' });
+    iniciarConToken({ nombre: 'Cliente Demo', email: 'cliente@duoc.cl', rol: 'cliente' });
     const router = montarAdminLock();
     expect(router.state.location.pathname).toBe('/');
     expect(screen.getByText('Inicio')).toBeTruthy();
@@ -46,7 +52,7 @@ describe('AdminLock Component', () => {
   });
 
   it('muestra el contenido cuando la sesión es admin', () => {
-    iniciarSesion({ nombre: 'Administrador', email: 'admin@duoc.cl', rol: 'admin' });
+    iniciarConToken({ nombre: 'Administrador', email: 'admin@duoc.cl', rol: 'admin' });
     const router = montarAdminLock();
     expect(router.state.location.pathname).toBe('/admin');
     expect(screen.getByText('Panel secreto')).toBeTruthy();
