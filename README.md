@@ -59,7 +59,9 @@ En producción, Vercel usa `VITE_API_URL=https://cerveceria-cp7c.onrender.com/ap
 
 ## Estado y navegación
 
-El estado se centraliza en `src/data/Products.js` y persiste en `localStorage`: carrito, sesión, inventario y datos del checkout.
+El frontend usa `localStorage` para el estado de interfaz y la sesión: `carritoTaberna`, `sesionTaberna`, `token` (JWT) y el resumen del checkout. El token se envía como `Authorization: Bearer <token>` en los servicios.
+
+Los productos, usuarios, órdenes y vetados **no se guardan en el navegador**: se consumen desde la API REST y se persisten en PostgreSQL (Neon) con migraciones Flyway. Las claves `inventarioTaberna`, `usuariosTaberna` y `ordenesTaberna` son restos del prototipo inicial y no son la fuente de verdad.
 
 - Catálogo con búsqueda, filtros por categoría y stock disponible.
 - Carrito con cantidades, descuentos y validación de stock.
