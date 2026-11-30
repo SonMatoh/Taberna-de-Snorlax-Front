@@ -69,6 +69,6 @@ El estado se centraliza en `src/data/Products.js` y persiste en `localStorage`: 
 
 ## Pruebas y despliegue
 
-La suite de frontend tiene 55 especificaciones: 53 aprobadas y 2 fallidas en `AdminLock` (expectativas de redirección desactualizadas). Se ejecuta con `npm test`.
+Las pruebas se ejecutan con `npm test` (Karma + Jasmine) y cubren componentes, páginas, carrito, checkout y rutas protegidas.
 
 El proyecto se despliega en Vercel: root directory `.`, framework Vite, build `npm run build`, output `dist`, rama `main`. El archivo `vercel.json` incluye el rewrite SPA a `/index.html`.
